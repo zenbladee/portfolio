@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title> ECG Heart Rate Monitor | Sophia Hernandez</title>
+    <link rel="stylesheet" href="../styles.css">
+    <script src="../theme.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><h1>SOPHIA HERNANDEZ</h1></li>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../about.html">About</a></li>
+                <li><a href="../projects/projects.html">Projects</a></li>
+                <li><a href="../contact.html">Contact</a></li>
+                <li><a href="../experiments.html">Experiments</a></li>
+                <li><button type="button" id="theme-toggle" hidden></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h2>ECG Heart Rate Monitor</h2>
+
+        <section>
+            <h3>Date: 12/31/2026</h3>
+            <h3>Length: ~6 hours</h3>
+            <p>
+                Using the AD8232 to create a heart rate monitor prototype measuring the 
+                electrical activity of the heart and charting it as an electrocardiogram (ECG). 
+                ECGs are often used to diagnose different heart conditions. 
+                The following prototype is to be used for informational and analytical purposes ONLY, 
+                it should not be used to diagnose or treat any conditions.
+            </p>
+        </section>
+        
+        <section>
+            <h3>Materials:</h3>
+            <ul>
+                <li>AD8232 ECG Sensor</li>
+                <li>ESP32 Microcontroller</li>
+                <li>Wires</li>
+                <li>3.3V Battery</li>
+                <li>Straight Header Pins - Male</li>
+                <li>Sensor Cable - Electrode Pads (3 connector)</li>
+                <li>Electrode Pads</li>
+            </ul>
+        </section>
+
+        <section>
+            <h3>Pin Connection</h3>
+            <table>
+                <tr>
+                    <th>Board Label</th>
+                    <th>Pin Function</th>
+                    <th>ESP32 Connection</th>
+                </tr>
+                <tr>
+                    <td>3.3V</td>
+                    <td>Power</td>
+                    <td>3.3V</td>
+                </tr>
+                <tr>
+                    <td>GND</td>
+                    <td>Ground</td>
+                    <td>GND</td>
+                </tr>
+                <tr>
+                    <td>OUTPUT</td>
+                    <td>Signal Output</td>
+                    <td>D34</td>
+                </tr>
+                <tr>
+                    <td>LO+</td>
+                    <td>Leads Off Detection</td>
+                    <td>D32</td>
+                </tr>
+                <tr>
+                    <td>LO-</td>
+                    <td>Leads Off Detection</td>
+                    <td>D33</td>
+                </tr>
+                <tr>
+                    <td>SDN</td>
+                    <td>Shutdown</td>
+                    <td>Unused</td>
+                </tr>
+            </table>
+        </section>
+
+        <section>
+            <h3>Heart Rate Monitoring</h3>
+            <table>
+                <tr>
+                    <th>
+                        <img src="../images/heart-rate.png" alt="Screenshot of the ECG Heart Rate Monitor interface">
+                        <img src="../images/heart-rate2.png" alt="Screenshot of the ECG Heart Rate Monitor interface">
+                    </th>
+                </tr>
+            </table>
+        </section>
+           
+        <noscript>
+            <p>This site can operate without JavaScript.</p>
+        </noscript>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Sophia Hernandez</p>
+        <p><a href="../contact.html">Contact Me</a></p>
+    </footer>
+</body>
+</html>

@@ -1,6 +1,6 @@
 /* Custom Properties on Root */
 
-:root {
+:root, :root[data-theme="light"] {
     /* Colors */
     --color-bg: rgb(253, 194, 146); /* softer background */
     --color-section-bg: rgb(255, 167, 117);
@@ -8,6 +8,8 @@
     --color-text: rgb(92, 42, 9);
     --color-button: rgb(255, 115, 34);
     --color-button-border: rgb(240, 97, 2);
+    --outline-color: rgb(92,42, 9);
+    --dark-text: rgb(71,33,1);
 
     /* Font Stack */
     --font-all: "Times New Roman", Times, serif;
@@ -19,6 +21,18 @@
     --border-rad: 25px;
 }
 
+/* Dark theme */
+
+:root[data-theme="dark"] {
+    --color-bg: rgb(92,42, 9);
+    --color-section-bg: rgb(129, 61, 15);
+    --color-blocks: rgb(59, 22, 0);
+    --color-text: rgb(255, 210, 180);
+    --color-button: rgb(255, 149, 88);
+    --color-button-border: rgb(240, 97, 2);
+    --outline-color: rgb(255, 210, 180);
+    --dark-text: rgb(71, 33, 1);
+}
 /* Body Styles */
 body {
     /* Typography and Inheritance Section */
@@ -108,33 +122,38 @@ ol {
 ul {
     font-size: 1.25rem;
 }
+
 /* Navigation */
-
 nav {
-    background-color: var(--color-blocks);
-    border-radius: var(--border-rad);
+    margin: 1rem 0;
+    gap: 0;
 }
-
 /* Selectors in Context */
-nav > ul { /* This is a child combinator which targets the ul tag and it is a child of nav*/
+nav > ul{ /* This is a child combinator which targets the ul tag and it is a child of nav*/
     list-style: none;
     margin: 0;
-    padding: var(--padding); /* Padding to the left and right*/
+    padding: 0; /* Padding to the left and right*/
     flex-wrap: wrap;
     display: flex;
-    justify-content: center;
-    gap: 1rem;
+    justify-content: space-between;
 }
 
 nav li {
-    background-color: var(--color-button);
-    display: flex;
-    justify-content: center;
+    margin: 0;
+    padding: 0;
+}
 
-    /* Border */
-    border: var(--color-button-border);
-    border-radius: var(--border-rad);
-    border-style: solid;
+nav li h1 {
+    font-size: 2.25rem;
+    color: var(--color-text);
+    text-decoration-line: none;
+    font-weight: bold;
+
+    margin: 0;
+    
+    flex-wrap: wrap;
+    display: flex;
+    justify-content: left;
 }
 
 nav li a {
@@ -144,10 +163,10 @@ nav li a {
     font-weight: bold;
 
     margin: 0;
-    padding: 0.6em 2em;
+    padding: 0.8em 0em;
     
     display: flex;
-    justify-content: center;
+    justify-content: right;
 }
 
 footer {
@@ -243,14 +262,10 @@ a {
 /* Hover Section */
 a:hover {
     text-decoration: underline;
-    background-color: var(--color-button);
-    border-radius: var(--border-rad);
 }
 
 nav li a:hover{
     text-decoration: underline;
-    background-color: var(--color-bg);
-    border-radius: var(--border-rad);
 }
 
 footer a:hover {
@@ -287,4 +302,114 @@ project-card {
     margin-bottom: 1rem;
     margin-top: 1rem;
     padding: var(--padding);
+}
+
+/*form css*/
+
+form {
+    width: 100%;
+    max-width: 50rem;
+    margin-inline: auto; /* Centers form horizontally */
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    margin-bottom: 1rem;
+    font-weight: bold;
+}
+
+.field small {
+    font-size: 1rem;
+    font-weight: bold;
+    color: var(--color-text);
+}
+
+.field input, .field textarea {
+    background-color: white;
+    width: 100%;
+    box-sizing: border-box;
+    font: inherit;
+    color: var(--color-bg);
+    padding: 0.5rem;
+    border: 2px solid var(--outline-color);
+    border-radius: 0.25rem;
+}
+
+.field input::placeholder, .field textarea::placeholder {
+    color: var(--color-bg);
+    opacity: 0.75;
+}
+
+.field input:user-invalid, .field textarea:user-invalid {
+    border-style: dashed;
+    border-color: red;
+}
+
+.field input:user-valid, .field textarea:user-valid {
+    border-style: solid;
+    border-color: var(--outline-color);
+}
+
+.field input:required {
+    border-style: double;
+    border-color: orangered;
+}
+
+.field textarea:required {
+    border-style: double;
+    border-color: orangered;
+}
+
+textarea {
+    resize: vertical;
+}
+
+textarea:focus, input:focus {
+    outline: 3px solid var(--outline-color);
+    outline-offset: 2px;
+}
+
+button[type="submit"], #theme-toggle {
+    background-color: var(--color-button);
+    color: var(--dark-text);
+    font: inherit;
+    font-weight: bold;
+    padding: 0.5rem 1rem;
+    border: 3px solid var(--color-blocks);
+    border-radius: 0.25rem;
+    cursor: pointer;
+}
+
+button[type="submit"]:hover, #theme-toggle:hover {
+    background-color: var(--color-blocks);
+    border: 3px solid var(--color-button);
+    color: var(--dark-text);
+}
+
+/* Form with the JavaScript*/
+
+.messages {
+    min-height: 1.5rem;
+    font-weight: bold;
+}
+
+.messages.warning {
+    border: 2px dashed red;
+    padding: 0.25rem;
+}
+
+
+
+/* Cross Document Transition*/
+
+@view-transition {
+    navigation: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    @view-transition { 
+        navigation: none;
+    }
 }
